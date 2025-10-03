@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Adocafe - Ordering</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .card.mt-4 {
+            margin: 20px;
+            border: 2px solid rgba(255, 255, 255, .2);
+            background-color: #212529;
+            border-radius: 8px;
+            color: white;
+        }
+        .card-header {
+            border-bottom: 2px solid rgba(255, 255, 255, .2); 
+            background: #141519;
+            border-radius: 10px 10px 0 0;
+        }
+        h1{
+            font-size: 50px;
+        }
+
+        label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px; 
+            color: white;
+        }   
+        .container {
+            background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .6)), url("https://lh3.googleusercontent.com/ES5kleAx1BlxR1xWP85JrqY3YKgLs2MyxfIfaoyk5nYZSv2rMK6Zk42_Sf_5ZJaHp4kwdqIpO45DT2oi=w2880-h1200-p-l90-rj");
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .title{
+            text-shadow: 2px 2px 4px #000000;
+        }
+        
+        body{
+            background-color: #141519;
+            color: white;
+        }
+
+        .submit-button{
+            background-color: #141519;
+            align-content: center;
+        }
+        select{
+            background-color: #141519;
+            color: white;
+            padding: 5px;
+            border: 2px solid rgba(255, 255, 255, .2);
+            border-radius: 5px;
+        }
+        input[type="text"]{
+            background-color: #141519;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, .2);
+            border-radius: 5px;
+            padding: 5px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <br>
+    <div class="container">
+        <div class="title text-center text-white p-3 rounded">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Blue_rose_%28OpenMoji%29.svg/250px-Blue_rose_%28OpenMoji%29.svg.png" height="50" alt="Logo">
+            <h1 id="storeName"></h1>
+            <hr style="border: 1px solid white; width: 80%; margin: 20px auto;">
+            <p id="ownerName"></p>
+            <i id="yearFounded"></i>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white"><h3>Menu:</h3></div>
+        <div class="card-body">
+            <label for="itemlist">Choose an item...</label>
+            <select name="menu-items" id="itemlist">
+                <option value="" disabled selected>-- Select an Item --</option>
+                <option id="item1"></option>
+                <option id="item2"></option>
+                <option id="item3"></option>
+                <option id="item4"></option>
+                <option id="item5"></option>
+                <option id="item6"></option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white"><h3>Customer Details:</h3></div>
+        <div class="card-body">
+            <label for="name">Name:</label>
+            <input type="text" id="name" autocomplete="off"><br>
+            <label for="address">Address:</label>
+            <input type="text" id="address" autocomplete="off"><br>
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" autocomplete="off"><br>
+            <button class="btn btn-dark submit-button" py-click="submitOrder">Place Order</button>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header bg-dark text-white"><h3>Order Info:</h3></div>
+        <div class="card-body">
+            <div id="name-output"></div>
+            <div id="item-output"></div>
+            <div id="address-output"></div>
+            <div id="phone-output"></div>
+        </div>
+    </div>
+
+    <script type="py" src="main.py"></script>
+
+    </body>
+    </html>
+
+    
